@@ -9,7 +9,7 @@ export default function CreateGiftPage() {
       <div className="w-full max-w-6xl mb-6 flex items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-pixel text-[10px] text-amber-300 hover:text-white transition-colors bg-[#1d1c3a] px-3.5 py-2 border-2 border-black shadow-[2px_2px_0_#000] active:translate-y-[1px]"
+          className="inline-flex items-center gap-2 min-h-[44px] font-pixel text-[10px] text-amber-300 hover:text-white transition-colors bg-[#1d1c3a] px-3.5 py-2.5 border-2 border-black shadow-[2px_2px_0_#000] active:translate-y-[1px]"
         >
           <PixelArrow direction="left" size={10} className="shrink-0" />
           <span>KEMBALI KE BERANDA</span>

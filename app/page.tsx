@@ -121,7 +121,7 @@ export default function HomePage() {
             </span>
             <span className="flex items-center gap-1.5">
               <PixelCheck size={12} className="text-[#2ed573]" />
-              <span>Unduh Kartu Polaroid .PNG</span>
+              <span>Unduh Kartu Polaroid Kenangan</span>
             </span>
           </div>
         </div>
@@ -254,7 +254,7 @@ export default function HomePage() {
             </div>
             <div className="mt-5 pt-3 border-t border-[#383461] text-[10px] font-pixel text-slate-400 flex items-center gap-1.5">
               <span className="text-[#2ed573]">✓</span>
-              <span>Animasi Mesin Tik UTF-8</span>
+              <span>Animasi Surat Mesin Tik</span>
             </div>
           </div>
 
@@ -273,12 +273,12 @@ export default function HomePage() {
                 Sematkan Foto & Musik 8-Bit
               </h3>
               <p className="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Unggah foto kenangan terindah yang otomatis terkompresi tajam, lalu pilih melodi chiptune senja (*Cozy Sunset*, *Happy Birthday*, atau *Starlight Lullaby*).
+                Unggah foto kenangan terindah yang otomatis terkompresi tajam, lalu pilih melodi chiptune senja (<em>Cozy Sunset</em>, <em>Happy Birthday</em>, atau <em>Starlight Lullaby</em>).
               </p>
             </div>
             <div className="mt-5 pt-3 border-t border-[#383461] text-[10px] font-pixel text-slate-400 flex items-center gap-1.5">
               <span className="text-[#ffd166]">✓</span>
-              <span>Bingkai Polaroid 9-Slice Emas</span>
+              <span>Bingkai Polaroid Emas Klasik</span>
             </div>
           </div>
 
@@ -302,7 +302,7 @@ export default function HomePage() {
             </div>
             <div className="mt-5 pt-3 border-t border-[#383461] text-[10px] font-pixel text-slate-400 flex items-center gap-1.5">
               <span className="text-[#ff6b81]">✓</span>
-              <span>Ekspor Kartu .PNG Siap Cetak</span>
+              <span>Simpan Kartu Kenangan Siap Cetak</span>
             </div>
           </div>
         </div>
@@ -342,7 +342,7 @@ export default function HomePage() {
                 <span className="font-pixel text-[11px] text-white">Dragon Boss</span>
               </div>
               <p className="font-sans text-xs text-slate-300 leading-relaxed">
-                Pertarungan boss bayangan yang adil; semburan bola api naga dapat dilompati atau ditebas balik (*deflect*).
+                Pertarungan boss bayangan yang adil; semburan bola api naga dapat dilompati atau ditebas balik (<em>deflect</em>).
               </p>
             </div>
 
@@ -362,7 +362,7 @@ export default function HomePage() {
                 <span className="font-pixel text-[11px] text-white">Duo Finisher</span>
               </div>
               <p className="font-sans text-xs text-slate-300 leading-relaxed">
-                Klimaks serangan duet *Duo Starlight Slash* berdua untuk memecahkan segel peti kado di garis akhir.
+                Klimaks serangan duet <em>Duo Starlight Slash</em> berdua untuk memecahkan segel peti kado di garis akhir.
               </p>
             </div>
           </div>
@@ -403,11 +403,11 @@ export default function HomePage() {
             <span className="text-slate-400 text-xs">Petualangan Kado Digital 16-Bit HD-2D</span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-pixel text-[10px]">
-            <Link href="/create" className="hover:text-amber-300 transition-colors">
+          <div className="flex items-center gap-2 font-pixel text-[10px]">
+            <Link href="/create" className="inline-flex items-center justify-center min-h-[44px] px-3 hover:text-amber-300 transition-colors">
               Buat Kado
             </Link>
-            <Link href="/play/demo-quiz" className="hover:text-amber-300 transition-colors">
+            <Link href="/play/demo-quiz" className="inline-flex items-center justify-center min-h-[44px] px-3 hover:text-amber-300 transition-colors">
               Coba Demo
             </Link>
           </div>

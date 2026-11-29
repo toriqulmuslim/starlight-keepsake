@@ -338,13 +338,14 @@ function schedulePresetNotes(): void {
 }
 
 /**
- * Mengubah tempo musik latar secara dinamis (misal 1.25x saat pertarungan Boss).
+ * Mengubah tempo musik latar secara dinamis (false/0 = normal, true/1 = boss 1.22x, 2 = puncak inferno 1.38x).
  */
-export function setBattleTempo(fast: boolean): void {
-  bgmTempoMultiplier = fast ? 1.25 : 1.0;
+export function setBattleTempo(fast: boolean | 0 | 1 | 2): void {
+  const level = typeof fast === "number" ? fast : fast ? 1 : 0;
+  bgmTempoMultiplier = level === 2 ? 1.38 : level === 1 ? 1.22 : 1.0;
   if (bgmAudioEl) {
     try {
-      bgmAudioEl.playbackRate = fast ? 1.2 : 1.0;
+      bgmAudioEl.playbackRate = level === 2 ? 1.28 : level === 1 ? 1.15 : 1.0;
     } catch {
       // ignore
     }

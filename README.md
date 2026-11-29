@@ -30,7 +30,7 @@
 
 **Starlight Keepsake** adalah platform web modern yang mentransformasikan kartu ucapan konvensional menjadi petualangan aksi-RPG *16-bit HD-2D* bertema *Cozy Sunset & Starlight*.
 
-Penerima kado memainkan karakter pahlawan pilihan mereka melintasi atap kota senja, menjawab kuis kenangan pribadi untuk mendapatkan buff tempur, bereuni dengan pasangan (*AI Co-op Partner*) di bawah naungan Pohon Sakura Raksasa, bertarung mengalahkan *Dragon Boss*, mengeksekusi serangan kombo pamungkas **Duo Starlight Slash**, dan membuka peti kado berisi foto kenangan serta pesan manis yang dapat diekspor menjadi **Kartu Pos Polaroid HD (.PNG)** lengkap dengan stempel prangko petualangan.
+Penerima kado memainkan karakter pahlawan pilihan mereka melintasi atap kota senja sejauh **2800 px** penuh rintangan platforming dinamis, menghadapi Mini-Boss *Vanguard Shadow Knight*, bereuni dengan pasangan (*AI Co-op Partner*) di bawah naungan Pohon Sakura Raksasa, menempuh koridor kerja sama berdua (*Dual Pressure Plates*, *High-Boost Jump*, & *Monster Gauntlet*), bertarung melawan *Dragon Boss* 3 Fase (*15 HP*) dengan Pedang Petir & 3 gaya serangan AI Partner, hingga mengeksekusi serangan kombo pamungkas **Duo Starlight Slash** dan membuka peti kado polaroid kenangan **(.PNG)**.
 
 ---
 
@@ -38,14 +38,17 @@ Penerima kado memainkan karakter pahlawan pilihan mereka melintasi atap kota sen
 
 | Fitur | Deskripsi Singkat |
 | :--- | :--- |
+| **Ekspansi v6.0 (Grand Adventure 2800 px)** | Dunia 4+ babak terpadu: platform bergerak, genteng rapuh (*crumbling roof*), pelontar udara (*updraft vent*), *Skeleton Archer* (*deflectable bolt*), hingga Arena Boss Final `2320–2800 px`. |
+| **Mini-Boss & Koridor Co-op Berdua** | Duel 1v1 melawan *Vanguard Shadow Knight* penjaga tangga Sakura, disusul zona koridor kerja sama `770 px` berisi saklar kembar *"INJAK BERSAMA"*, *Partner High-Boost Jump*, *Monster Gauntlet*, dan dialog *banter* JRPG. |
+| **Dragon Boss 3 Fase & Pedang Petir** | Pertarungan 15 HP terbagi dalam 3 fase (*Perched Drake*, *Aerial Fury & Shockwave*, *Enraged Starlight Inferno*). Di Fase 2, Partner mengaktifkan buff **Pedang Petir** (gelombang penembus & pemantul orb) serta membantu dengan 3 gaya serangan variatif + *Aura Shield Parry*. |
 | **3-Step RPG Quest Wizard** | Formulir pembuatan kado `/create` terbagi rapi ke dalam 3 langkah dengan **Live Preview Kartu Kado real-time** di desktop dan peringatan validasi *Soft Amber* yang lembut. |
 | **Full-Viewport 16:9 Engine** | Penskalaan kanvas adaptif `Math.min(vw/480, vh/270)` memenuhi layar 100% tanpa bingkai gelap tebal di laptop/desktop, tetap tajam dengan CSS `image-rendering: pixelated;`. |
 | **4 Babak Cerita & Prolog Sinematik** | Alur sinematik JRPG lengkap: Pencurian kado oleh *Shadow Boss*, reuni emosional di Puncak Sakura, arena pertempuran naga, dan mode damai pasca tamat (*Peaceful Post-Game*). |
 | **JRPG 2-Stage Typewriter** | Animasi ketikan mesin tik bebas *glitch* dan *race condition* dengan `useRef`. Klik atau Spasi saat mengetik langsung menyelesaikan teks instan; klik berikutnya memajukan cerita. |
-| **AI Co-op Partner & Duo Finisher** | Rekan petualang AI yang mendampingi naik-turun atap, membantu menyerang berkala, menyelamatkan saat HP kritis (*Partner Rescue*), serta eksekusi tebasan silang duet *Duo Starlight Slash*. |
+| **AI Co-op Partner & Duo Finisher** | Rekan petualang AI yang mendampingi naik-turun atap, menyelamatkan saat HP kritis (*Partner Rescue 2×*), serta eksekusi tebasan silang duet *Duo Starlight Slash*. |
 | **Procedural Chiptune Audio** | Generator audio 8-bit prosedural menggunakan native Web Audio API (zero asset lag) dengan 3 preset lagu chiptune berulang, dukungan custom MP3, dan unlock sinkron anti-blokir browser. |
 | **Polaroid Export (.PNG)** | Hasil kado diarsipkan menjadi kartu polaroid digital 800×1140 px siap cetak dengan stempel prangko *Momen Petualangan* hasil tangkapan layar kanvas kemenangan. |
-| **Mobile First & Thumb-Friendly** | Virtual D-Pad ergonomis, safe-area padding iPhone/Android, dan banner orientasi potret auto-dismiss 4 detik yang tidak menutupi HUD. |
+| **Mobile First & Thumb-Friendly** | Virtual D-Pad ergonomis (khusus layar sentuh/mobile), safe-area padding iPhone/Android, dan banner orientasi potret auto-dismiss 4 detik yang tidak menutupi HUD. |
 
 ---
 
@@ -102,8 +105,8 @@ npx tsc --noEmit
 # 2. Linting Kode
 npm run lint
 
-# 3. Production Build
-npx next build --webpack
+# 3. Production Build (Turbopack)
+npm run build
 ```
 
 ---

@@ -126,10 +126,11 @@ function PlayGiftContent() {
   // 2. Deteksi perangkat sentuh dan orientasi layar
   useEffect(() => {
     const checkTouchAndOrientation = () => {
+      const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const isHoverNone = window.matchMedia("(hover: none)").matches;
       const touch =
-        window.matchMedia("(pointer: coarse)").matches ||
-        "ontouchstart" in window ||
-        (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0) ||
+        isCoarsePointer ||
+        (isHoverNone && window.innerWidth <= 1024) ||
         window.innerWidth < 768;
       setIsTouchDevice(touch);
 

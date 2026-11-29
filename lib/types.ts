@@ -78,6 +78,7 @@ export interface HudState {
   hp: number;
   maxHp: number;
   hasShield: boolean;
+  hasLightningSword?: boolean;
   speedLeft: number; // detik tersisa (dibulatkan ke atas), 0 = tidak aktif
   starLeft: number; // idem
   nearbyChallengeId: string | null;
@@ -104,6 +105,7 @@ export interface GameController {
   completePartnerReunion?: () => void;
   triggerDuoAttack?: () => void;
   triggerSwingAction?: () => void;
+  triggerBoostJump?: () => void;
   enterPeacefulMode?: () => void;
 }
 

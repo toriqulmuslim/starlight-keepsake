@@ -631,7 +631,24 @@ export type SpriteKey =
   | "emote_heart"
   | "boss_dragon_idle"
   | "boss_dragon_breath"
-  | "boss_dragon_tail";
+  | "boss_dragon_tail"
+  | "prop_moving_platform"
+  | "prop_crumbling_tile"
+  | "prop_vent_pad"
+  | "vfx_updraft_wind"
+  | "vfx_skeleton_bolt"
+  | "miniboss_knight_idle"
+  | "miniboss_knight_run"
+  | "miniboss_knight_attack"
+  | "miniboss_knight_hurt"
+  | "miniboss_knight_dagger"
+  | "prop_gate_fence"
+  | "prop_coop_switch"
+  | "boss_shockwave"
+  | "boss_electro_aura"
+  | "boss_meteor_pillar"
+  | "vfx_lightning_wave"
+  | "vfx_partner_bolt";
 
 export interface SpriteDef {
   file: (avatar?: AvatarGender) => string;
@@ -854,6 +871,199 @@ export const SPRITE_CONFIG: Record<SpriteKey, SpriteDef> = {
     facesRight: false,
     anims: {
       tail: { from: 0, to: 7, loop: false, speed: 9 },
+    },
+  },
+  prop_moving_platform: {
+    file: () => "/sprites/prop_moving_platform.png",
+    sliceX: 1,
+    sliceY: 1,
+    frameW: 64,
+    frameH: 16,
+    expectedW: 64,
+    expectedH: 16,
+  },
+  prop_crumbling_tile: {
+    file: () => "/sprites/prop_crumbling_tile.png",
+    sliceX: 1,
+    sliceY: 1,
+    frameW: 32,
+    frameH: 16,
+    expectedW: 32,
+    expectedH: 16,
+  },
+  prop_vent_pad: {
+    file: () => "/sprites/prop_vent_pad.png",
+    sliceX: 1,
+    sliceY: 1,
+    frameW: 32,
+    frameH: 32,
+    expectedW: 32,
+    expectedH: 32,
+  },
+  vfx_updraft_wind: {
+    file: () => "/sprites/vfx_updraft_wind.png",
+    sliceX: 4,
+    sliceY: 1,
+    frameW: 95,
+    frameH: 32,
+    expectedW: 380,
+    expectedH: 32,
+    anims: {
+      blow: { from: 0, to: 3, loop: true, speed: 10 },
+    },
+  },
+  vfx_skeleton_bolt: {
+    file: () => "/sprites/vfx_skeleton_bolt.png",
+    sliceX: 4,
+    sliceY: 1,
+    frameW: 48,
+    frameH: 32,
+    expectedW: 192,
+    expectedH: 32,
+    anims: {
+      fly: { from: 0, to: 3, loop: true, speed: 12 },
+    },
+  },
+  miniboss_knight_idle: {
+    file: () => "/sprites/miniboss_knight_idle.png",
+    sliceX: 4,
+    sliceY: 1,
+    frameW: 128,
+    frameH: 96,
+    expectedW: 512,
+    expectedH: 96,
+    facesRight: true,
+    anims: {
+      idle: { from: 0, to: 3, loop: true, speed: 6 },
+    },
+  },
+  miniboss_knight_run: {
+    file: () => "/sprites/miniboss_knight_run.png",
+    sliceX: 12,
+    sliceY: 1,
+    frameW: 128,
+    frameH: 96,
+    expectedW: 1536,
+    expectedH: 96,
+    facesRight: true,
+    anims: {
+      run: { from: 0, to: 11, loop: true, speed: 14 },
+    },
+  },
+  miniboss_knight_attack: {
+    file: () => "/sprites/miniboss_knight_attack.png",
+    sliceX: 6,
+    sliceY: 1,
+    frameW: 128,
+    frameH: 96,
+    expectedW: 768,
+    expectedH: 96,
+    facesRight: true,
+    anims: {
+      slash: { from: 0, to: 5, loop: false, speed: 12 },
+    },
+  },
+  miniboss_knight_hurt: {
+    file: () => "/sprites/miniboss_knight_hurt.png",
+    sliceX: 3,
+    sliceY: 1,
+    frameW: 128,
+    frameH: 96,
+    expectedW: 384,
+    expectedH: 96,
+    facesRight: true,
+    anims: {
+      hurt: { from: 0, to: 2, loop: false, speed: 8 },
+    },
+  },
+  miniboss_knight_dagger: {
+    file: () => "/sprites/miniboss_knight_dagger.png",
+    sliceX: 1,
+    sliceY: 1,
+    frameW: 32,
+    frameH: 32,
+    expectedW: 32,
+    expectedH: 32,
+    facesRight: true,
+  },
+  prop_gate_fence: {
+    file: () => "/sprites/prop_gate_fence.png",
+    sliceX: 1,
+    sliceY: 1,
+    frameW: 32,
+    frameH: 48,
+    expectedW: 32,
+    expectedH: 48,
+  },
+  prop_coop_switch: {
+    file: () => "/sprites/prop_coop_switch.png",
+    sliceX: 1,
+    sliceY: 1,
+    frameW: 16,
+    frameH: 8,
+    expectedW: 16,
+    expectedH: 8,
+  },
+  boss_shockwave: {
+    file: () => "/sprites/boss_shockwave.png",
+    sliceX: 9,
+    sliceY: 1,
+    frameW: 112,
+    frameH: 128,
+    expectedW: 1008,
+    expectedH: 128,
+    anims: {
+      burst: { from: 0, to: 8, loop: false, speed: 14 },
+    },
+  },
+  boss_electro_aura: {
+    file: () => "/sprites/boss_electro_aura.png",
+    sliceX: 9,
+    sliceY: 1,
+    frameW: 128,
+    frameH: 96,
+    expectedW: 1152,
+    expectedH: 96,
+    anims: {
+      crackle: { from: 0, to: 8, loop: true, speed: 12 },
+    },
+  },
+  boss_meteor_pillar: {
+    file: () => "/sprites/boss_meteor_pillar.png",
+    sliceX: 3,
+    sliceY: 1,
+    frameW: 52,
+    frameH: 29,
+    expectedW: 156,
+    expectedH: 29,
+    anims: {
+      burn: { from: 0, to: 2, loop: true, speed: 12 },
+    },
+  },
+  vfx_lightning_wave: {
+    file: () => "/sprites/vfx_lightning_wave.png",
+    sliceX: 5,
+    sliceY: 1,
+    frameW: 63,
+    frameH: 32,
+    expectedW: 315,
+    expectedH: 32,
+    facesRight: true,
+    anims: {
+      fly: { from: 0, to: 4, loop: true, speed: 16 },
+    },
+  },
+  vfx_partner_bolt: {
+    file: () => "/sprites/vfx_partner_bolt.png",
+    sliceX: 4,
+    sliceY: 1,
+    frameW: 63,
+    frameH: 32,
+    expectedW: 252,
+    expectedH: 32,
+    facesRight: true,
+    anims: {
+      fly: { from: 0, to: 3, loop: true, speed: 14 },
     },
   },
 };
@@ -1496,6 +1706,318 @@ async function buildGiftChestFallbackSheet(): Promise<string> {
   return canvas.toDataURL();
 }
 
+function buildMovingPlatformFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 64;
+  canvas.height = 16;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#8B6B50";
+  ctx.fillRect(0, 0, 64, 16);
+  ctx.fillStyle = "#A08060";
+  ctx.fillRect(2, 2, 60, 4);
+  ctx.fillStyle = "#705840";
+  ctx.fillRect(0, 14, 64, 2);
+  for (let x = 16; x < 64; x += 16) {
+    ctx.fillRect(x - 1, 0, 2, 16);
+  }
+  return canvas.toDataURL();
+}
+
+function buildCrumblingTileFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 32;
+  canvas.height = 16;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#534D43";
+  ctx.fillRect(0, 0, 32, 16);
+  ctx.fillStyle = "#3D372E";
+  ctx.fillRect(8, 2, 2, 8);
+  ctx.fillRect(10, 8, 4, 2);
+  ctx.fillRect(14, 10, 2, 6);
+  ctx.fillRect(20, 0, 2, 6);
+  return canvas.toDataURL();
+}
+
+function buildVentPadFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 32;
+  canvas.height = 32;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#2D3436";
+  ctx.fillRect(0, 0, 32, 32);
+  ctx.fillStyle = "#636E72";
+  ctx.fillRect(2, 2, 28, 28);
+  ctx.fillStyle = "#0984E3";
+  ctx.fillRect(4, 4, 24, 24);
+  ctx.fillStyle = "#DFE6E9";
+  for (let y = 8; y < 28; y += 4) {
+    ctx.fillRect(6, y, 20, 2);
+  }
+  return canvas.toDataURL();
+}
+
+function buildUpdraftWindFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 380;
+  canvas.height = 32;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let f = 0; f < 4; f++) {
+    const ox = f * 95;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+    for (let i = 0; i < 5; i++) {
+      const lx = ox + 15 + i * 16;
+      const ly = (f * 6 + i * 4) % 24 + 4;
+      ctx.fillRect(lx, ly, 3, 10);
+    }
+  }
+  return canvas.toDataURL();
+}
+
+function buildSkeletonBoltFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 192;
+  canvas.height = 32;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let f = 0; f < 4; f++) {
+    const ox = f * 48;
+    ctx.fillStyle = "#A55EEA";
+    ctx.fillRect(ox + 16, 12, 16, 8);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(ox + 20, 14, 8, 4);
+    ctx.fillStyle = "#4B0082";
+    ctx.fillRect(ox + 8, 14, 8, 4);
+  }
+  return canvas.toDataURL();
+}
+
+function drawKnightArmorFrame(
+  ctx: CanvasRenderingContext2D,
+  ox: number,
+  bobY = 0,
+  tint = "#cbd5e1",
+  withSlash = false
+) {
+  const cx = ox + 52;
+  const footY = 96;
+  // Jubah ungu gelap
+  ctx.fillStyle = "#4c1d95";
+  ctx.fillRect(cx - 2, footY - 28 + bobY, 12, 20);
+  // Tubuh zirah perak
+  ctx.fillStyle = tint;
+  ctx.fillRect(cx + 4, footY - 30 + bobY, 16, 18);
+  // Helm & mata menyala
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillRect(cx + 6, footY - 40 + bobY, 12, 10);
+  ctx.fillStyle = "#e879f9";
+  ctx.fillRect(cx + 14, footY - 36 + bobY, 4, 2);
+  // Kaki menapak
+  ctx.fillStyle = "#475569";
+  ctx.fillRect(cx + 6, footY - 12, 5, 12);
+  ctx.fillRect(cx + 14, footY - 12, 5, 12);
+  if (withSlash) {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(cx + 22, footY - 34, 28, 6);
+  }
+}
+
+function buildMiniBossKnightIdleFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 4; i++) {
+    drawKnightArmorFrame(ctx, i * 128, i % 2);
+  }
+  return canvas.toDataURL();
+}
+
+function buildMiniBossKnightRunFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1536;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 12; i++) {
+    drawKnightArmorFrame(ctx, i * 128, (i % 3) - 1);
+  }
+  return canvas.toDataURL();
+}
+
+function buildMiniBossKnightAttackFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 768;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 6; i++) {
+    drawKnightArmorFrame(ctx, i * 128, 0, "#e2e8f0", i >= 2 && i <= 4);
+  }
+  return canvas.toDataURL();
+}
+
+function buildMiniBossKnightHurtFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 384;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 3; i++) {
+    drawKnightArmorFrame(ctx, i * 128, 2, "#fca5a5");
+  }
+  return canvas.toDataURL();
+}
+
+function buildMiniBossDaggerFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 32;
+  canvas.height = 32;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#78350f";
+  ctx.fillRect(6, 14, 6, 4);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fillRect(12, 13, 14, 6);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(16, 15, 11, 2);
+  return canvas.toDataURL();
+}
+
+function buildGateFenceFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 32;
+  canvas.height = 48;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#7c5338";
+  ctx.fillRect(2, 2, 6, 46);
+  ctx.fillRect(24, 2, 6, 46);
+  ctx.fillStyle = "#9c6b49";
+  ctx.fillRect(0, 10, 32, 6);
+  ctx.fillRect(0, 24, 32, 6);
+  ctx.fillRect(0, 38, 32, 6);
+  return canvas.toDataURL();
+}
+
+function buildCoopSwitchFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 16;
+  canvas.height = 8;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#1e293b";
+  ctx.fillRect(0, 3, 16, 5);
+  ctx.fillStyle = "#fbbf24";
+  ctx.fillRect(1, 2, 14, 4);
+  ctx.fillStyle = "#38bdf8";
+  ctx.fillRect(3, 1, 10, 3);
+  return canvas.toDataURL();
+}
+
+function buildBossShockwaveFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1008;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 9; i++) {
+    const cx = i * 112 + 56;
+    const r = 14 + i * 4;
+    ctx.fillStyle = i % 2 === 0 ? "#f97316" : "#fb923c";
+    ctx.beginPath();
+    ctx.arc(cx, 108 - r * 0.4, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath();
+    ctx.arc(cx, 110 - r * 0.35, Math.max(4, r * 0.55), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  return canvas.toDataURL();
+}
+
+function buildBossElectroAuraFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1152;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 9; i++) {
+    const ox = i * 128;
+    ctx.strokeStyle = i % 2 === 0 ? "#c084fc" : "#e879f9";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(ox + 28, 86);
+    ctx.lineTo(ox + 48, 36 + (i % 3) * 8);
+    ctx.lineTo(ox + 72, 60 - (i % 2) * 10);
+    ctx.lineTo(ox + 98, 20 + (i % 4) * 6);
+    ctx.stroke();
+  }
+  return canvas.toDataURL();
+}
+
+function buildBossMeteorPillarFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 156;
+  canvas.height = 29;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 3; i++) {
+    const ox = i * 52;
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(ox + 6, 6, 36, 17);
+    ctx.fillStyle = "#f97316";
+    ctx.fillRect(ox + 14, 8, 28, 13);
+    ctx.fillStyle = "#fef08a";
+    ctx.fillRect(ox + 26, 10, 18, 9);
+  }
+  return canvas.toDataURL();
+}
+
+function buildLightningWaveFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 315;
+  canvas.height = 32;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 5; i++) {
+    const ox = i * 63;
+    ctx.strokeStyle = i % 2 === 0 ? "#38bdf8" : "#fef08a";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(ox + 8, 16);
+    ctx.lineTo(ox + 26, 7 + (i % 2) * 3);
+    ctx.lineTo(ox + 38, 24 - (i % 2) * 3);
+    ctx.lineTo(ox + 56, 15);
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(ox + 44, 12, 12, 8);
+  }
+  return canvas.toDataURL();
+}
+
+function buildPartnerBoltFallback(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 252;
+  canvas.height = 32;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 4; i++) {
+    const ox = i * 63;
+    ctx.fillStyle = "#f472b6";
+    ctx.fillRect(ox + 14, 12, 26, 8);
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(ox + 28, 10, 22, 12);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(ox + 36, 13, 12, 6);
+  }
+  return canvas.toDataURL();
+}
+
 
 // ======================= PREFLIGHT & ASSET LOADER =======================
 
@@ -1576,6 +2098,23 @@ export async function registerSprites(
     "boss_dragon_idle",
     "boss_dragon_breath",
     "boss_dragon_tail",
+    "prop_moving_platform",
+    "prop_crumbling_tile",
+    "prop_vent_pad",
+    "vfx_updraft_wind",
+    "vfx_skeleton_bolt",
+    "miniboss_knight_idle",
+    "miniboss_knight_run",
+    "miniboss_knight_attack",
+    "miniboss_knight_hurt",
+    "miniboss_knight_dagger",
+    "prop_gate_fence",
+    "prop_coop_switch",
+    "boss_shockwave",
+    "boss_electro_aura",
+    "boss_meteor_pillar",
+    "vfx_lightning_wave",
+    "vfx_partner_bolt",
   ];
 
   const totalAssets = keys.length + 4; // 18 sprite keys + 3 tiles + 1 partner = 22
@@ -1705,6 +2244,57 @@ export async function registerSprites(
           break;
         case "boss_dragon_tail":
           fallbackDataUrl = buildBossDragonTailFallback();
+          break;
+        case "prop_moving_platform":
+          fallbackDataUrl = buildMovingPlatformFallback();
+          break;
+        case "prop_crumbling_tile":
+          fallbackDataUrl = buildCrumblingTileFallback();
+          break;
+        case "prop_vent_pad":
+          fallbackDataUrl = buildVentPadFallback();
+          break;
+        case "vfx_updraft_wind":
+          fallbackDataUrl = buildUpdraftWindFallback();
+          break;
+        case "vfx_skeleton_bolt":
+          fallbackDataUrl = buildSkeletonBoltFallback();
+          break;
+        case "miniboss_knight_idle":
+          fallbackDataUrl = buildMiniBossKnightIdleFallback();
+          break;
+        case "miniboss_knight_run":
+          fallbackDataUrl = buildMiniBossKnightRunFallback();
+          break;
+        case "miniboss_knight_attack":
+          fallbackDataUrl = buildMiniBossKnightAttackFallback();
+          break;
+        case "miniboss_knight_hurt":
+          fallbackDataUrl = buildMiniBossKnightHurtFallback();
+          break;
+        case "miniboss_knight_dagger":
+          fallbackDataUrl = buildMiniBossDaggerFallback();
+          break;
+        case "prop_gate_fence":
+          fallbackDataUrl = buildGateFenceFallback();
+          break;
+        case "prop_coop_switch":
+          fallbackDataUrl = buildCoopSwitchFallback();
+          break;
+        case "boss_shockwave":
+          fallbackDataUrl = buildBossShockwaveFallback();
+          break;
+        case "boss_electro_aura":
+          fallbackDataUrl = buildBossElectroAuraFallback();
+          break;
+        case "boss_meteor_pillar":
+          fallbackDataUrl = buildBossMeteorPillarFallback();
+          break;
+        case "vfx_lightning_wave":
+          fallbackDataUrl = buildLightningWaveFallback();
+          break;
+        case "vfx_partner_bolt":
+          fallbackDataUrl = buildPartnerBoltFallback();
           break;
       }
 

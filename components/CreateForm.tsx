@@ -742,7 +742,7 @@ export default function CreateForm() {
         <button
           type="button"
           onClick={() => setShowMobilePreview(!showMobilePreview)}
-          className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#17152b] border border-[#ffd166]/50 rounded-xs text-[10px] font-pixel text-amber-300 shadow-sm cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 bg-[#17152b] border border-[#ffd166]/50 rounded-xs text-[10px] font-pixel text-amber-300 shadow-sm cursor-pointer"
         >
           <PixelSparkle size={11} className="text-[#ffd166]" />
           <span>{showMobilePreview ? "Sembunyikan Pratinjau Kado ▲" : "Lihat Pratinjau Kado Live ▼"}</span>
@@ -869,30 +869,30 @@ export default function CreateForm() {
                     Pilih avatar yang akan dikendalikan penerima kado saat menjelajahi kota senja:
                   </p>
 
-                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                     {/* Avatar Cowok */}
                     <button
                       type="button"
                       onClick={() => setAvatar("male")}
-                      className={`p-3.5 flex items-center gap-3 border-2 transition-all text-left cursor-pointer rounded-xs ${
+                      className={`p-2.5 sm:p-3.5 flex items-center gap-2 sm:gap-3 border-2 transition-all text-left cursor-pointer rounded-xs overflow-hidden ${
                         avatar === "male"
                           ? "bg-[#221c3b] border-[#ffd166] shadow-[0_0_12px_rgba(255,209,102,0.2),2px_2px_0px_#000]"
                           : "bg-[#141226] border-[#383461] hover:border-slate-500 opacity-75 hover:opacity-100"
                       }`}
                     >
-                      <div className="w-12 h-12 bg-[#121324] border border-black flex items-center justify-center shrink-0">
-                        <canvas ref={maleCanvasRef} width={64} height={64} className="w-10 h-10 image-pixelated" />
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#121324] border border-black flex items-center justify-center shrink-0">
+                        <canvas ref={maleCanvasRef} width={64} height={64} className="w-8 h-8 sm:w-10 sm:h-10 image-pixelated" />
                       </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-pixel text-xs text-white">Cowok</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+                          <span className="font-pixel text-[11px] sm:text-xs text-white">Cowok</span>
                           {avatar === "male" && (
-                            <span className="text-[9px] font-pixel text-[#2ed573] bg-[#2ed573]/20 px-1 py-0.5 border border-[#2ed573]/40">
+                            <span className="text-[8px] sm:text-[9px] font-pixel leading-none whitespace-nowrap text-[#2ed573] bg-[#2ed573]/20 px-1 py-0.5 border border-[#2ed573]/40">
                               DIPILIH
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] text-slate-400 font-sans block mt-0.5">
+                        <span className="text-[10px] sm:text-[11px] text-slate-400 font-sans block mt-0.5">
                           Pendekar Biru
                         </span>
                       </div>
@@ -902,25 +902,25 @@ export default function CreateForm() {
                     <button
                       type="button"
                       onClick={() => setAvatar("female")}
-                      className={`p-3.5 flex items-center gap-3 border-2 transition-all text-left cursor-pointer rounded-xs ${
+                      className={`p-2.5 sm:p-3.5 flex items-center gap-2 sm:gap-3 border-2 transition-all text-left cursor-pointer rounded-xs overflow-hidden ${
                         avatar === "female"
                           ? "bg-[#221c3b] border-[#ffd166] shadow-[0_0_12px_rgba(255,209,102,0.2),2px_2px_0px_#000]"
                           : "bg-[#141226] border-[#383461] hover:border-slate-500 opacity-75 hover:opacity-100"
                       }`}
                     >
-                      <div className="w-12 h-12 bg-[#121324] border border-black flex items-center justify-center shrink-0">
-                        <canvas ref={femaleCanvasRef} width={64} height={64} className="w-10 h-10 image-pixelated" />
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#121324] border border-black flex items-center justify-center shrink-0">
+                        <canvas ref={femaleCanvasRef} width={64} height={64} className="w-8 h-8 sm:w-10 sm:h-10 image-pixelated" />
                       </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-pixel text-xs text-white">Cewek</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+                          <span className="font-pixel text-[11px] sm:text-xs text-white">Cewek</span>
                           {avatar === "female" && (
-                            <span className="text-[9px] font-pixel text-[#ffd166] bg-[#ffd166]/20 px-1 py-0.5 border border-[#ffd166]/40">
+                            <span className="text-[8px] sm:text-[9px] font-pixel leading-none whitespace-nowrap text-[#ffd166] bg-[#ffd166]/20 px-1 py-0.5 border border-[#ffd166]/40">
                               DIPILIH
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] text-slate-400 font-sans block mt-0.5">
+                        <span className="text-[10px] sm:text-[11px] text-slate-400 font-sans block mt-0.5">
                           Pita & Gaun Rose
                         </span>
                       </div>

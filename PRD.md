@@ -270,7 +270,7 @@ export interface NormalizedGiftData {
   - Pada Mobile Landscape (`844×390`), kanvas memenuhi viewport secara imersif dengan HUD proporsional di sudut layar.
 
 ### 4.2 Struktur Level & Rintangan Atap Kota
-Level membentang sepanjang 1900 piksel dengan pola tanah bertingkat (`getFloorYAt(x)`):
+Level membentang sepanjang 1900 piksel (v4.0–v5.0) dan diperluas menjadi 2800 piksel pada Roadmap v6.0 (lihat Bagian 12) dengan pola tanah bertingkat (`getFloorYAt(x)`):
 - **Babak 1 — Atap Gedung Senja (`x: 0 – 1050`):** Ketinggian lantai standar `FLOOR_Y = 224`.
   - Segmen Atap 1: x = 0 s.d. 385 (lebar 385 px).
   - Jurang 1: x = 385 s.d. 420 (lebar 35 px, dapat diseberangi dengan lompatan normal).
@@ -420,7 +420,7 @@ Setiap pengembang atau asisten AI yang memelihara atau menambahkan fitur baru pa
    ```bash
    npx tsc --noEmit
    npm run lint
-   npx next build --webpack
+   npm run build
    ```
 
 ---
@@ -474,7 +474,7 @@ Setiap pengembang atau asisten AI yang memelihara atau menambahkan fitur baru pa
 1. **Eksekusi Bertahap:** Dikerjakan satu fase per sesi, dan menunggu tinjauan/persetujuan pengguna sebelum melangkah ke fase berikutnya.
 2. **Protokol Verifikasi 3-Langkah Wajib:**
    ```bash
-   npx tsc --noEmit && npm run lint && npx next build --webpack
+   npx tsc --noEmit && npm run lint && npm run build
    ```
    Seluruh perintah wajib menghasilkan **Exit Code 0** tanpa error.
 3. **Pengujian Responsif & Kompatibilitas:**
@@ -861,3 +861,311 @@ Versi 5.1 adalah hasil integrasi menyeluruh dan pengujian otomatis *end-to-end* 
 
 ### 11.6 Penyesuaian HUD & Banner Orientasi Mobile
 - Memindahkan posisi banner instruksi orientasi `"Putar layar Anda (Landscape disarankan)"` ke `top-14` / `top-16` tepat di bawah kapsul HUD atas di layar potret ponsel, dengan `pointer-events-none` dan fitur **auto-dismiss setelah 4 detik** (lengkap dengan cleanup timeout).
+
+---
+
+## 12. Roadmap Ekspansi v6.0: Variasi Platforming, Petualangan Co-op Berdua, & Dragon Boss 3 Fase (Grand Adventure Expansion) `[SELESAI & TERVERIFIKASI]`
+
+Roadmap v6.0 adalah lompatan besar dari alur linear singkat menjadi petualangan aksi-RPG mendalam (*Grand Adventure*). Ekspansi ini memperluas panjang dunia permainan menjadi **2800 piksel**, memperkenalkan rintangan platforming dinamis di atap kota, duel 1v1 melawan Mini-Boss di tangga kuil, koridor petualangan bersama AI Co-op Partner sejauh 770 px lengkap dengan rintangan saklar kembar dan dialog ringan (*banter*), serta pertempuran klimaks Dragon Boss yang diperpanjang menjadi **3 fase nyata** sebelum dieksekusi dengan *Duo Starlight Slash*.
+
+```
+[ START SCREEN ]
+       │  (PRESS START)
+       ▼
+[ PROLOG JRPG LIVE CUTSCENE ]
+       │
+       ▼
+[ BABAK 1: ATAP KOTA & PLATFORMING BARU (x: 0 – 1050) ]
+  ├─ Platforming Dinamis: Moving Platforms, Crumbling Roof, & Updraft Vent Spring
+  ├─ Musuh Kroco Diperbarui: Slime, Bat, & Skeleton Archer (Proyektil Panah Gelap & Deflect)
+  └─ NPC Kuis Kelinci (Pemberi Buff Krusial: Shield Aura, Speed Boost, Power Star)
+       │
+       ▼
+[ BABAK 1.5: MINI-BOSS PENJAGA TANGGA PUNCAK (x: 1050 – 1250) ]
+  ├─ Undakan Tangga Naik (y: 224 → 206)
+  ├─ Mini-Boss: Vanguard Shadow Knight (HP 4, Pedang + Dash + Lempar Belati Deflectable)
+  └─ Kemenangan: Gerbang Tangga Terbuka + Drop Bintang Kenangan Emas
+       │
+       ▼
+[ BABAK 2: TAMAN PUNCAK SAKURA & REUNI (x: 1250 – 1550) ]
+  ├─ Undakan Puncak Sakura (y: 188, PEAK_FLOOR_Y)
+  ├─ Pohon Sakura Raksasa, Ayunan Kayu (Easter Egg Duduk Berdua), Checkpoint 2
+  ├─ Full Heal Otomatis (HP kembali 3)
+  └─ Reuni Emosional Pasangan & AI Co-op Partner Bergabung
+       │
+       ▼
+[ BABAK 2.5: JALUR KORIDOR PETUALANGAN BERDUA (x: 1550 – 2320) ] ◄── [ ZONA CO-OP BARU 770 PX ]
+  ├─ JRPG Banter Balloons (Dialog Ringan Mengambang di Atas Kepala Player & Partner)
+  ├─ Rintangan Kerja Sama 1: Dual Starlight Pressure Plates (Saklar Kembar Pembuka Gerbang)
+  ├─ Rintangan Kerja Sama 2: Partner High-Boost Jump (Bantuan Lemparan Lompat Tebing Tinggi)
+  └─ Rintangan Kerja Sama 3: Synchronized Monster Gauntlet (Skeleton Sniper + Slime Guards)
+       │
+       ▼
+[ BABAK 3: ARENA DRAGON BOSS 3 FASE NYATA (x: 2320 – 2800) ]
+  ├─ Gerbang Segel Ungu Menutup di x = 2320 & Kamera Terkunci di x = 2560, y = 108
+  ├─ Kotak Kado Tersegel Kubah Sihir Ungu di x = 2750 (Aman 50 px dari Tepi Kanan Layar)
+  ├─ Boss HP Bar 9-Slice HTML HD (HP: 15, Terbagi ke dalam 3 Fase)
+  │    ├─ FASE 1: THE PERCHED DRAKE (HP: 15 → 10)
+  │    │    └─ Semburan Bola Api (Bisa Dideflect) + Kibasan Ekor Bawah (Telegraf Lantai Merah)
+  │    ├─ FASE 2: AERIAL FURY & GROUND SHOCKWAVE (HP: 10 → 5)
+  │    │    └─ Transisi Invulnerable ~1.0s + Roar + Ground Slam Shockwave + Dual Fireball + Debris
+  │    └─ FASE 3: ENRAGED STARLIGHT INFERNO (HP: 5 → 1)
+  │         └─ Transisi Invulnerable ~1.0s + Badai Ungu + Hellfire Meteor Rain + Deflect Mega-Orb
+  └─ Bantuan AI Co-op Partner: Tebasan Berkala (1 DMG/4.0s) + Shield Parry + Partner Rescue (2x)
+       │
+       ▼ (Saat Boss HP = 1: Status STUNNED)
+[ BABAK 4: KLIMAKS & DUO FINISHER! ]
+  ├─ Prompt HTML Menyala: [F] / [⚔️] SERANGAN DUO!
+  ├─ Cut-In Banner HD: "★ DUO STARLIGHT SLASH! ★"
+  ├─ X-Slash Silang Duet (Emas & Pink) + Hitstop 0.15s + Screen Shake
+  └─ Segel Kotak Kado Meledak ──► Selebrasi GiftModal & Post-Game Damai di Puncak Sakura
+```
+
+---
+
+### 12.1 Pemetaan Aset Asli dari Repositori Lokal (`asset/`)
+
+Seluruh visual dan spritesheet ekspansi v6.0 dipetakan **100% dari koleksi aset asli internal** di folder `asset/` tanpa membuat aset buatan AI (*zero AI generation*). Berikut adalah daftar file sumber dan peruntukannya:
+
+| Fitur / Mekanik | Path File Sumber Asli di `asset/` | Target Aset di `public/sprites/` | Spesifikasi Frame & Ukuran |
+|---|---|---|---|
+| **Mini-Boss (Vanguard Knight - Idle)** | `asset/Legacy Collection/Gothicvania/Characters/Terrible Knight/Spritesheets/player-Idle.png` | `miniboss_knight_idle.png` | Spritesheet 4 frame idle, proporsional human-scale |
+| **Mini-Boss (Vanguard Knight - Run/Dash)** | `asset/Legacy Collection/Gothicvania/Characters/Terrible Knight/Spritesheets/player-Run.png` | `miniboss_knight_run.png` | Spritesheet lari cepat & dash serbuan |
+| **Mini-Boss (Vanguard Knight - Attack)** | `asset/Legacy Collection/Gothicvania/Characters/Terrible Knight/Spritesheets/player-Sword Slash.png` | `miniboss_knight_attack.png` | Ayunan tebasan pedang zirah perak |
+| **Mini-Boss (Vanguard Knight - Hurt)** | `asset/Legacy Collection/Gothicvania/Characters/Terrible Knight/Spritesheets/player-Hurt.png` | `miniboss_knight_hurt.png` | Animasi terpelanting / stagger saat terkena damage |
+| **Mini-Boss (Dagger Projectile)** | `asset/Legacy Collection/Gothicvania/Characters/Terrible Knight/Projectiles/dagger.png` | `miniboss_knight_dagger.png` | Proyektil belati lempar yang dapat dideflect |
+| **Platform Atap Rapuh (Crumbling Shingle)** | `asset/GandalfHardcore City Tiles/GandalfHardcore city tiles 32x32.png` | `prop_crumbling_tile.png` | Ubin genteng retak 32×16 px bergetar rontok |
+| **Pegas Pantul Udara (Vent Updraft)** | `asset/GandalfHardcore City Tiles/Decoration 32x32.png` | `prop_vent_pad.png` | Kipas ventilasi atap gedung berskala 32×32 px |
+| **Partikel Hembusan Updraft** | `asset/Legacy Collection/Explosions and Magic/Warped shooting fx/waveform/spritesheet.png` | `vfx_updraft_wind.png` | Animasi hembusan udara vertikal melayang naik |
+| **Platform Bergerak (Moving Girder)** | `asset/Cute_Fantasy_Free/Outdoor decoration/Bridge_Wood.png` | `prop_moving_platform.png` | Platform jembatan kayu/baja 64×16 px |
+| **Proyektil Skeleton Archer** | `asset/Legacy Collection/Explosions and Magic/Warped shooting fx/Bolt/spritesheet.png` | `vfx_skeleton_bolt.png` | Panah sihir gelap berkecepatan 120 px/s (deflectable) |
+| **Saklar Kembar Co-op (Starlight Plates)** | `asset/Cute_Fantasy_Free/Outdoor decoration/Outdoor_Decor_Free.png` | `prop_coop_switch.png` | Pelat tombol lantai emas-cyan bertekanan pegas |
+| **Pintu Gerbang Kisi / Jeruji** | `asset/Cute_Fantasy_Free/Outdoor decoration/Fences.png` | `prop_gate_fence.png` | Pagar kisi besi/kayu vertikal yang dapat terangkat |
+| **Gelombang Kejut Boss (Shockwave Slam)** | `asset/Legacy Collection/Explosions and Magic/Ground Explosion/spritesheet/explosion-animation.png` | `boss_shockwave.png` | Spritesheet ledakan api kejut merambat di lantai |
+| **Aura Listrik Enraged Boss (Fase 3)** | `asset/Legacy Collection/Explosions and Magic/Grotto-escape-2-FX/spritesheets/electro-shock.png` | `boss_electro_aura.png` | Kilatan petir/listrik ungu melingkari Dragon Boss |
+| **Hujan Meteor Api / Pilar Api (Fase 3)** | `asset/Legacy Collection/Explosions and Magic/Grotto-escape-2-FX/spritesheets/fire-ball.png` | `boss_meteor_pillar.png` | Bola api jatuh vertikal dari langit membentuk pilar api |
+| **Gelombang Pedang Petir (Fase 2 Buff)** | `asset/Legacy Collection/Explosions and Magic/Warped shooting fx/spark/spritesheet.png` | `vfx_lightning_wave.png` | Gelombang energi petir 5 frame (`315×32`, `63×32`/frame), menembus & memantulkan orb Boss |
+| **Proyektil Bintang AI Partner** | `asset/Legacy Collection/Explosions and Magic/Warped shooting fx/Pulse/spritesheet.png` | `vfx_partner_bolt.png` | Tembakan bintang cahaya 4 frame (`252×32`, `63×32`/frame) untuk serangan *Starlight Twin-Bolts* Partner |
+
+---
+
+### 12.2 Perubahan Struktur Koordinat Dunia & Level (Total Panjang: 2800 px)
+
+Ekspansi v6.0 memperlebar dunia dari `1900` px ke **`2800` px** dengan pemetaan segmen lantai dan elevasi bertingkat (`getFloorYAt(x)`):
+
+| Segmen Level | Rentang Sumbu X | Elevasi Lantai (Y) | Konten Utama & Landmark |
+|---|---|:---:|---|
+| **Babak 1: Atap Kota Senja** | `0 – 1050` | `224` (`FLOOR_Y`) | Platforming dinamis (Moving Platform, Crumbling Roof, Vent Pad), Monster Kroco (Slime, Bat, Skeleton Archer), & NPC Kuis Kelinci. |
+| **Babak 1.5: Undakan Tangga & Mini-Boss** | `1050 – 1250` | `224 → 206` (Tangga) | Gerbang tangga naik, arena duel 1v1 melawan **Vanguard Shadow Knight** (HP: 4), Checkpoint 1.5 (`x: 1060`), Drop Bintang Emas. |
+| **Babak 2: Taman Puncak Sakura** | `1250 – 1550` | `188` (`PEAK_FLOOR_Y`) | Kanopi Pohon Sakura Raksasa (`x: 1400`), Ayunan Berdua (`x: 1385`), Titik Reuni Pasangan (`x: 1420`), Checkpoint 2 (`x: 1320`), Full Heal otomatis (HP kembali 3). |
+| **Babak 2.5: Koridor Petualangan Co-op** | `1550 – 2320` | `188` (Variasi Undakan `160–188`) | **Zona Co-op Baru (770 px)**: Saklar Kembar Dual Plates (`x: 1680`), Tebing Bantuan Partner Boost Jump (`x: 1850`), Gauntlet Skeleton Sniper + Slime (`x: 1980`), Dialog Banter JRPG (`x: 1560–2290`). |
+| **Babak 3: Arena Dragon Boss 3 Fase** | `2320 – 2800` | `188` (`PEAK_FLOOR_Y`) | Gerbang Segel Ungu di `x: 2320`, Kamera terkunci di `x = 2560, y = 108` (rentang layar 480 px: `x: 2320 – 2800`), Dragon Boss (HP: 15, Fase 1–3), Segel Kotak Kado di `x: 2750`. |
+
+#### 12.2.1 Tabel Sinkronisasi Koordinat Fitur v5.0 pada Dunia 2800 px
+
+Agar seluruh fitur visual dinamis dan emosional v5.0 tetap berjalan harmonis tanpa bentrok atau kehilangan sinkronisasi posisi saat panjang level melar ke 2800 px, ditetapkan pemetaan koordinat baru berikut:
+
+| Fitur / Modul v5.0 | Koordinat Baseline Lama (1900 px) | Koordinat Baru v6.0 (2800 px) | Perilaku & Catatan Sinkronisasi |
+|---|---|---|---|
+| **Langit Dinamis: Senja Jingga** | `x: 0 – 1050` | `x: 0 – 1050` | Babak 1: Langit senja jingga hangat bergradasi ungu-oranye (*Warm Cozy Sunset*). |
+| **Langit Dinamis: Malam Sakura** | `x: 1050 – 1420` | `x: 1050 – 2320` | Babak 1.5 s.d. 2.5: Langit malam biru gelap bertabur 19 bintang lembut dan kunang-kunang emas. |
+| **Langit Dinamis: Badai Boss** | `x: 1420 – 1920` | `x: 2320 – 2800` | Babak 3: Langit ungu gelap berbadai petir starlight dinamis saat pertempuran Dragon Boss. |
+| **Langit Dinamis: Fajar Emas** | Pasca Finisher (`x: 1850`) | Pasca Finisher (`x: 2750`) | Babak 4: Merekah fajar keemasan (*Golden Dawn*) setelah Boss meledak dan segel kado hancur. |
+| **Landmark Pohon Sakura Raksasa** | `x = 1270, y = 188` | `x = 1400, y = 188` | Alas gundukan rumput taman atap berskala `1.28` (tinggi ~193 px) tertanam rapat anti-ngambang. |
+| **Easter Egg "Duduk di Ayunan Berdua"** | `x: 1255 – 1285` | `x: 1370 – 1400` (Ayunan di `1385`) | Prompt interaksi manis `[E] / [TAP] DUDUK BERAYUN` muncul saat berdiri mendekati ayunan. |
+| **Titik Temu Reuni Pasangan** | `x = 1295, y = 188` | `x = 1420, y = 188` | Avatar Partner berdiri menunggu pemain di bawah naungan kanopi Pohon Sakura Raksasa. |
+| **Checkpoint Lentera 2 & Full Heal** | `x = 1190 & 1270` | `x = 1320 & 1400` | Pendar zamrud memulihkan HP pemain penuh (3/3) dan lentera checkpoint aktif otomatis. |
+| **Spawn Mode Damai Post-Game** | `x = 1270, y = 188` | `x = 1360, y = 188` | Tombol *"🌸 Kembali ke Puncak Sakura"* memunculkan pemain & partner di taman bebas monster. |
+| **Smooth Camera Reveal Vertikal** | `camY: 135 → 108` (`x > 1060`) | `camY: 135 → 108` (`x: 1060 – 1250`) | Kamera *lerp* naik saat menaiki tangga Mini-Boss dan tetap stabil di `y = 108` hingga arena akhir. |
+| **Kamera Lock Arena Boss** | `x = 1660, y = 108` (`x >= 1430`) | `x = 2560, y = 108` (`x >= 2320`) | Layar terkunci horizontal di arena pertarungan (rentang pas `2320–2800`), pemain tidak bisa mundur. |
+| **Kotak Kado Akhir & Kubah Segel** | `x = 1850, y = 188` | `x = 2750, y = 188` | Kotak kado diselubungi segel kubah sihir ungu berdenyut di ujung arena pertempuran. |
+
+---
+
+### 12.3 Rincian Spesifikasi Fitur v6.0
+
+#### 12.3.1 Variasi Platforming & Musuh Babak 1 `[SELESAI & TERVERIFIKASI]`
+1. **Moving Platforms (Platform Bergerak - Terverifikasi):**
+   - Platform jembatan baja/kayu selebar 64 px bergerak horizontal ($\Delta x = \pm 38$ px, rentang $x: 589 – 665$, $y = 178$) di atas Jurang 2 dan vertikal ($\Delta y = \pm 26$ px, rentang $y: 139 – 191$, $x = 885$) di Segmen 3 menggunakan fungsi gelombang sinus `Math.sin(time)` yang dihitung manual dari akumulator delta waktu frame `dt`.
+   - Pemain yang berdiri di atas platform ikut terbawa secara mulus tanpa slip (*parent velocity carry*), dan AI Partner dapat menjejakinya dengan stabil.
+2. **Crumbling Roof (Genteng Atap Rapuh - Terverifikasi):**
+   - Segmen atap khusus selebar 48 px di $x = 685, y = 196$ dengan tekstur genteng retak (`prop_crumbling_tile.png`).
+   - Saat diinjak pemain: bergetar (*visual jitter* $\pm 1$ px) selama `0.6` detik -> rontok jatuh ke bawah layar dengan kecepatan $120$ px/s + pembersihan collider instan -> beregenerasi kembali secara otomatis setelah `3.0` detik lengkap dengan rekonstruksi collider statis (anti-softlock).
+3. **Updraft / Spring Pad (Ventilasi Hawa Panas Atap - Terverifikasi):**
+   - Kipas ventilasi atap di lantai atap ($x = 330, y = 224$) dengan animasi hembusan angin vertikal berpartikel (`vfx_updraft_wind.png`).
+   - Menginjak atau melompat di atasnya memberikan gaya angkat instan $vy = -450$ px/s (1.5× lompatan standar) + haptik getar 15ms + guncangan layar 1.5, memungkinkan pemain mencapai jalur atas atau menghindari musuh.
+4. **Upgrade Skeleton Archer & Proyektil Deflect (Terverifikasi):**
+   - Skeleton Warrior berhenti berpatroli saat pemain mendekat pada jarak $\leq 180$ px dan menembakkan proyektil panah gelap (`vfx_skeleton_bolt.png`, kecepatan 120 px/s) setiap `2.5` detik.
+   - **Mekanik Deflect (Tebas Balik):** Jika pemain mengayunkan pedang tepat saat proyektil berada dalam jangkauan tebasan (radius 24 px) atau terkena hitbox pedang:
+     - Kecepatan proyektil berbalik arah 180 derajat dengan kecepatan 2× lipat (menjadi 240 px/s) disertai efek kilatan pendar emas dan haptic getar `navigator.vibrate(20)`.
+     - Proyektil yang terpantul langsung menumbangkan Skeleton seketika (*instant kill*) + memicu efek hitstop `0.04` detik.
+5. **Penyebaran NPC Kuis Terpusat Lintas Babak (Terverifikasi):**
+   - Konfigurasi koordinat terpusat `QUIZ_NPC_COORDINATES` di `lib/game/createGame.ts`:
+     - 1 soal: `[460]` (Babak 1 tengah segmen 2, $y = 224$).
+     - 2 soal: `[260, 1280]` (Babak 1 segmen 1 di $x = 260, y = 224$ dan pintu masuk Taman Sakura Babak 2 di $x = 1280, y = 188$).
+     - 3 soal: `[250, 1280, 2190]` (Babak 1 awal $x = 250, y = 224$; pintu masuk Taman Sakura Babak 2 di $x = 1280, y = 188$; serta Undakan Atap Kuil Babak 2.5 `2155–2230` di $x = 2190, y = 164$ tepat sebelum Checkpoint 2.5 `x = 2255` & Gerbang Boss `x = 2320`).
+   - Ketinggian lantai dihitung adaptif via `getFloorYAt(x)` dengan `anchor("bot")` sehingga NPC di Taman Sakura ($x = 1280, y = 188$) dan Undakan Atap Kuil ($x = 2190, y = 164$) menjejak sempurna (anti-ngambang / anti-tenggelam), divalidasi bebas benturan dari `FORBIDDEN_ZONES` maupun rintangan/monster, dan balon interaksi HTML `"Buka Kuis"` serta lencana centang selesai `✓` tersinkronisasi via DOM ref.
+
+#### 12.3.2 Mini-Boss: Vanguard Shadow Knight (Babak 1.5, x: 1050 – 1250) `[SELESAI & TERVERIFIKASI]`
+- **Karakteristik & Latar Belakang:** Ksatria bayangan berzirah perak yang ditugaskan Shadow Boss untuk menjaga gerbang undakan menuju Puncak Sakura.
+- **Statistik & HUD:** HP: `4`, Bar HP Mini-Boss 9-Slice HTML HD di tengah-atas layar (*"PENJAGA GERBANG — VANGUARD KNIGHT"*) via callback `onMiniBossHpUpdate` di `GameCanvas.tsx` (Zero-Canvas-Text).
+- **Tata Letak Zona & Sinkronisasi Koordinat Terverifikasi (Fase E-2):**
+  - **Arena Mini-Boss & Undakan Tangga:** Checkpoint 1.5 di `x = 1060, y = 224`, trigger duel di `x >= 1065`, spawn Vanguard Shadow Knight di `x = 1165, y = 224`, Gerbang Tangga (`prop_gate_fence.png`) terkunci di `x = 1200, y = 224`, undakan tangga naik (`x: 1200 – 1250, y = 206`).
+  - **Sinkronisasi Babak 2 (Taman Sakura, x: 1250 – 1550):** Checkpoint 2 (`x = 1320`), Pohon Sakura Raksasa & Full Heal (`x = 1400`), Ayunan Berdua (`x = 1385`, trigger `1370 – 1400`), Titik Reuni Partner (`x = 1420`), Spawn Post-Game Damai (`x = 1360`), *Smooth Camera Reveal* (`camY: 135 → 108` pada `x: 1060 – 1250`), dan pemetaan final `QUIZ_NPC_COORDINATES` (2 soal `[260, 1280]`; 3 soal `[250, 1280, 2190]`).
+  - **Arena Boss Sementara Fase E-2 (`LEVEL_WIDTH = 2040`):** Gerbang ungu di `x = 1560`, trigger Boss di `x >= 1570`, Camera Lock di `x = 1800, y = 108` (viewport `1560–2040`), Dragon Boss di `x = 1900`, Kotak Kado & Kubah Segel di `x = 1990` (aman 50 px dari tepi kanan agar game tetap 100% dapat ditamatkan).
+- **Pola Serangan (Telegraphed & Fair via `k.dt()`):**
+  1. *Melee Sword Slash:* Saat pemain berada di jarak dekat (`< 35 px`), melakukan tebasan pedang berjangkauan `28 px` setelah ancang-ancang `0.5` detik (garis telegraf lantai oranye).
+  2. *Dash Thrust (Serbuan Kilat):* Bersiap kuda-kuda `0.6` detik (berpendar putih + partikel putih), lalu melesat maju sejauh `120 px` dengan kecepatan tinggi (`300 px/s`). Pemain harus melompat untuk menghindar.
+  3. *Dagger Throw (Lemparan Belati):* Melompat mundur sejauh `40 px` (`0.3s`) lalu melempar `miniboss_knight_dagger.png` (`140 px/s`). Belati ini **dapat ditebas balik (*deflectable*)** oleh pemain (`250 px/s`, kilatan emas, hitstop `0.04s`, getar `20ms`) untuk memberikan `1` damage ke Vanguard Knight.
+- **Kondisi Kemenangan:**
+  - Vanguard Knight tumbang dengan animasi *stagger* (`0.7s`) dan meledak menjadi `20` partikel ungu-perak (patuh Particle Cap `45`).
+  - Menjatuhkan Bintang Kenangan Emas Spesial (memunculkan toast HTML manis) dan membuka gerbang tangga (`prop_gate_fence`) naik ke Babak 2 Taman Sakura.
+
+#### 12.3.3 Koridor Petualangan Co-op Berdua (Babak 2.5, x: 1550 – 2320) `[SELESAI & TERVERIFIKASI]`
+Setelah reuni emosional di bawah Pohon Sakura (Babak 2), pemain dan Partner kini menjelajahi koridor atap kuil berbintang bersama sejauh **770 piksel** dengan perluasan level final **`LEVEL_WIDTH = 2800`**:
+- **Sinkronisasi Final 2800 px & Segmen Lantai:**
+  - Segmen bertingkat Babak 2.5: Koridor Saklar Kembar (`1250–1865, y = 188`), Tebing High-Boost Jump (`1865–1935, y = 98`), Undakan Turun (`1935–1970, y = 160`), Arena Monster Gauntlet (`1970–2155, y = 188`), Undakan Atap Kuil (`2155–2230, y = 164`), Checkpoint 2.5 (`x = 2255`), dan Koridor Akhir & Arena Boss (`2230–2800, y = 188`).
+  - Arena Boss & Kotak Kado ditempatkan pada koordinat final: Gerbang Ungu di `x = 2320` (collider `2310..2320`), trigger Boss `x >= 2320`, Camera Lock `x = 2560, y = 108` (viewport `2320–2800`), Dragon Boss di `x = 2660`, dan Kotak Kado di `x = 2750`; langit dinamis *Malam Sakura* aktif pada `1050–2320` dan *Badai Boss* pada `2320–2800`.
+1. **Rintangan Kerja Sama 1: Dual Starlight Pressure Plates (`x = 1680` & `x = 1750`, Gerbang `x = 1790`):**
+   - Terdapat 2 pelat tombol lantai (`prop_coop_switch.png`) berjarak `70 px` yang terhubung dengan gerbang kisi `prop_gate_fence.png` disertai prompt HTML HD **`"INJAK BERSAMA"`**.
+   - Mekanik: Saat pemain menginjak salah satu pelat, AI Partner otomatis melangkah menginjak pelat pasangannya → kedua saklar tertekan bersamaan → gerbang kisi terangkat naik, lentera menyala, partikel cyan-emas muncul, dan SFX klik-lonceng berbunyi.
+2. **Rintangan Kerja Sama 2: Partner High-Boost Jump (`x = 1850`, Tebing `1865–1935`, Ramah Mobile):**
+   - Terdapat tebing dinding tinggi `90 px` (`y: 188 → 98`) yang tidak dapat dicapai dengan lompatan standar.
+   - **Mekanik Ergonomis:** Saat pemain mendekat (`<= 45 px` dari Partner yang bersiap kuda-kuda di `x = 1842`), muncul prompt HTML HD **`[E] / [TAP] LOMPAT BANTUAN`**. Menekan `E`, mengetuk tombol prompt, atau melompat di dekat Partner langsung melontarkan pemain (`vy = -480 px/s`) ke atas tebing. Di puncak (`x = 1888, y = 98`), pemain menebas tali pengikat sehingga 2 pijakan jembatan kayu (`x = 1802, y = 152` & `x = 1832, y = 124`) turun dan Partner menyusul ke atas.
+3. **Rintangan Kerja Sama 3: Synchronized Monster Gauntlet (`x = 1970 – 2155`):**
+   - 2 Skeleton Archer menembak dari panggung atas (`x = 2030` & `2110`, `y = 142`) dan 2 Green Slime berpatroli di lantai bawah (`x = 2015` & `2105`, `y = 188`).
+   - AI Partner secara proaktif melakukan *Shield Parry* memantulkan panah skeleton dan menebas musuh di garis depan membantu pemain.
+4. **JRPG Banter Balloons (HTML HD via DOM Ref `translate3d`):**
+   - Dirender di lapisan HTML (`GameCanvas.tsx`) dengan mutasi DOM ref langsung tanpa re-render React 60 FPS pada 4 titik koridor:
+     - *Mulai berangkat bersama (`x = 1560`):* Partner: *"Ayo jalan bersama! Aku melindungimu dari belakang."*
+     - *Usai Saklar Kembar (`x = 1710`):* Player: *"Kerja sama yang hebat!"* → Partner: *"Tentu saja, kita tim terbaik!"*
+     - *Melintasi jembatan gantung (`x = 1900`):* Partner: *"Pemandangan dari sini indah sekali ya..."*
+     - *Mendekati gerbang Boss (`x = 2280`):* Partner: *"Energi di depan sana sangat pekat... bersiaplah, aku selalu bersamamu!"*
+
+#### 12.3.4 Dragon Boss 3 Fase Nyata (Babak 3, x: 2320 – 2800) `[SELESAI & TERVERIFIKASI]`
+Pertarungan Dragon Boss ditingkatkan dari pertempuran sederhana menjadi pertempuran spektakuler 3 fase dengan kapasitas nyawa **`15` HP** (`GameCanvas.tsx` 9-Slice HP Bar 15-segmen dengan indikator fase & banner taunt transisi):
+- **Pengaman Gerbang Arena & Reset Respawn Bersih (`x: 2320 – 2800`):**
+  - Trigger penutupan Gerbang Segel Ungu (`2310..2320`) & Kamera Lock (`camX = 2560, camY = 108`) aktif saat `x >= 2335` agar pemain masuk bersih ke arena tanpa terjepit collider gerbang.
+  - Saat pemain kalah setelah 2× *Partner Rescue*, `resetBossArenaForRespawn()` membersihkan seluruh shockwave/debris/meteor/orb/electro-aura, membuka kembali gerbang & kamera, mengembalikan Boss ke Fase 1 (`15 HP`), menormalkan tempo BGM, dan merespawn pemain bersih di Checkpoint 2.5 (`x = 2255`).
+- **Aturan Invulnerability Transisi Fase (~1.0 Detik):**
+  Saat HP Boss menyentuh ambang batas pergantian fase (`HP = 10` dan `HP = 5`), damage dikunci di ambang batas tersebut dan Boss menghentikan penerimaan damage (*invulnerable* selama `~1.0` detik) saat memainkan animasi mengaum (*Roar*) yang menggetarkan layar (`k.shake(4–5)`) diiringi kilatan layar ungu dan banner HTML fase baru.
+- **Fase 1: The Perched Drake (HP: 15 → 10 / 5 DMG):**
+  - Naga bertengger di kanan arena (`x = 2660, y = 188`).
+  - Serangan 1: *Semburan Bola Api Tunggal* (kecepatan santai 110 px/s, ancang-ancang pendar oranye 0.7s, dapat dilompati atau ditebas balik/*deflect* untuk 2 bonus DMG).
+  - Serangan 2: *Kibasan Ekor Bawah* (telegraf garis peringatan lantai merah 0.7s, jangkauan ~45 px).
+  - Partner: Membantu menebas berkala (1 DMG setiap `4.0` detik).
+- **Fase 2: Aerial Fury & Ground Shockwave (HP: 10 → 5 / 5 DMG):**
+  - Transisi: *Invulnerable 1.0s* + Boss mengaum keras, memicu guncangan layar `k.shake(4)` dan kilatan layar ungu dramatis.
+  - Serangan Baru 1: *Ground Slam Shockwave:* Naga mengepakkan sayap melompat ke udara lalu menghantam lantai arena, memancarkan gelombang kejut api (`boss_shockwave.png`, 9 frame `112×128`) merambat ke kiri di lantai (`145 px/s`).
+  - Serangan Baru 2: *Dual Fireball:* Menyemburkan 2 bola api berturutan (bola pertama meluncur tinggi `y - 42`, bola kedua meluncur rendah `y - 16`).
+  - Serangan Baru 3: *Falling Debris:* Guncangan hantaman merontokkan 3 puing genteng dari langit dengan indikator bayangan merah di lantai.
+  - Partner Co-op Action: Partner melakukan *Aura Shield Parry* menahan/memantulkan 1 proyektil energi yang mengarah dekat ke pemain (`cooldown 5.5s`).
+- **Fase 3: Enraged Starlight Inferno (HP: 5 → 1 / 4 DMG):**
+  - Transisi: *Invulnerable 1.0s* + Musik BGM tempo meningkat ke titik tertinggi (`setBattleTempo(2)`), latar langit badai ungu berpetir starlight lebih rapat (`4.5s`), dan tubuh Boss diselimuti aura listrik ungu berkilat (`boss_electro_aura.png`, 9 frame `128×96`).
+  - Serangan Baru 1: *Hellfire Meteor Rain:* Naga menyembur ke langit, memicu 3 pilar api (`boss_meteor_pillar.png`, 3 frame `52×29`) jatuh vertikal dengan kolom cahaya merah-emas di lantai (`1.0s` ancang-ancang).
+  - Serangan Baru 2: *Rapid Tail Swipe Combo:* 2 kibasan ekor beruntun cepat dengan jeda hanya `0.4` detik.
+  - Serangan Baru 3: *Deflectable Starlight Mega-Orb:* Naga mengumpulkan energi bola raksasa ungu-emas (`r = 16`, `90 px/s`). Menebas balik bola raksasa ini ke arah Boss menghasilkan `3` damage penutup yang masif!
+- **Transisi ke Klimaks Babak 4 (HP = 1):**
+  - Boss berlutut lemas pusing (*Stunned State*), seluruh hazard arena dibersihkan, dan muncul tombol emas: **`[F] / TAP SERANGAN DUO!`**.
+  - Memicu tombol meluncurkan *Cut-In Banner HD* `★ DUO STARLIGHT SLASH! ★`, X-Slash, ledakan Boss, gerbang & kubah segel hancur, langit Fajar Emas, mini snapshot kartu kado, Kotak Kado terbuka di `x = 2750` (`GiftModal`), serta mode damai Post-Game aman mendarat di `x = 1360`.
+
+#### 12.3.5 Fase E-4.5 — Perbaikan Hitbox Adil Boss, Buff Pedang Petir Fase 2, & 3 Gaya Serangan Partner `[SELESAI & TERVERIFIKASI]`
+Penyempurnaan *game feel*, keadilan hitbox, dan dinamika duel kerja sama di Arena Boss (`x: 2320 – 2800`):
+- **Perbaikan Hitbox Adil (*Visual = Hitbox*) & I-Frames Arena Boss:**
+  - *Contact Damage Pasif Adil:* Nonaktif selama Boss dalam kondisi `idle`, `phase_roar`, atau `stunned`; saat serangan aktif (`aerial_slam`, `tail_swiping`, `breath_shooting`), hitbox tubuh diperkecil ke bagian badan belakang (`radius <= 14 px`, menjauhi moncong) agar pemain aman maju menebas jarak dekat.
+  - *Hazard Presisi:* Hitbox *Ground Shockwave* (`112×128`) diperketat khusus pada inti api bawah (`~38×30 px` pada `scale(0.45)`, cek `|dx| < 18 && y > PEAK_FLOOR_Y - 16`) agar melompat selalu bebas dari piksel transparan atas; *Tail Swipe* (`58×22 px`) hanya aktif selama busur api tampil (`opacity >= 0.35`) dan simetris tepat di garis peringatan lantai; serta hitbox *Falling Debris* (`< 11 px`) dan *Meteor Pillar* (`< 13 px`) diperkecil ~25% dari inti visualnya.
+  - *Invulnerability Frames:* Pemain mendapat masa kebal **`1.3` detik** setiap terkena serangan atau terserap Perisai di Arena Boss.
+- **Buff Fase 2 — Pedang Petir Starlight (*Tembus & Pantul*):**
+  - Aktif sinematik saat Dragon Boss memasuki Fase 2 (`HP = 10` & mengaum): Partner menyalurkan energi emas-cyan ke pedang pemain disertai toast HTML HD *"⚡ PEDANG PETIR AKTIF! Tebasanmu kini memancarkan gelombang petir!"*, percikan listrik halus di avatar pemain, serta lencana `PEDANG PETIR` di kapsul HUD kiri atas (`GameCanvas.tsx`).
+  - Setiap tebasan pedang memancarkan `vfx_lightning_wave` (`cooldown 0.5s` via `k.dt()`). Jika menyentuh proyektil Boss (*Fireball*, *Dual Fireball*, atau *Starlight Mega-Orb*), gelombang langsung **memantulkannya balik** ke arah Boss sekaligus **menembus** meluncur hingga mengenai Boss (`1 DMG`, dilindungi flag `hasHitBoss`). Buff otomatis reset saat *Respawn Checkpoint 2.5*, Boss kalah, maupun *Mode Damai*.
+- **3 Gaya Serangan Variatif AI Co-op Partner:**
+  - Menggantikan tebasan tunggal dengan rotasi sadar-konteks (`~3.9s` interval via `k.dt()`, `1 DMG` per siklus):
+    1. *Crescent Dash Slash:* Melesat cepat ke depan menebas Boss dengan jejak pink/cyan lalu mundur rapi.
+    2. *Starlight Twin-Bolts:* Melompat mundur kecil lalu menembakkan 2 proyektil `vfx_partner_bolt` ke arah Boss (diprioritaskan saat lantai arena ramai oleh shockwave/meteor/debris/ekor).
+    3. *Aerial Starfall Plunge:* Melompat melambung tinggi ke udara lalu menghunjam tubuh Boss dari atas dengan ledakan partikel bintang (mematuhi *Particle Cap 45*).
+  - Tetap mempertahankan *Aura Shield Parry* (Fase 2–3) dan *Partner Rescue* (maksimal 2×).
+- **Stabilitas Loop Proyektil, Hazard, & Entitas (*Safe Array Mutation*):**
+  - Seluruh loop iterasi array di `createGame.ts` (`skeletonBolts`, `miniBossDaggers`, `lightningWaves`, `partnerBolts`, `bossShockwaves`, `bossDebris`, `bossMeteors`, `bossActiveOrbs`, `pendingMonsterDeaths`, `pendingGhostTrails`, `activeVfxParticles`, serta iterasi musuh dan platform) dilindungi guard batas indeks + validasi `obj.exists()`, penghapusan aman berbasis `indexOf` (`removeItemFromArray`), serta penghentian loop segera (`break`) apabila pemanggilan `hurtPlayer()` / `respawnPlayer()` / `damageBoss()` / `damageMiniBoss()` mengosongkan array di tengah iterasi.
+- **Penyelesaian Temuan Audit QA v6.0:**
+  - Standarisasi build produksi memakai Turbopack default (`npm run build`) agar seluruh utilitas Tailwind CSS v4 terkompilasi utuh pada artefak `.next/static/css/`, merapikan layout responsif badge `DIPILIH` di `/create` mobile `390 px`, memperketat deteksi `VirtualDPad` berbasis `(pointer: coarse)` / `(hover: none)` agar tidak tampil di desktop non-sentuh, membersihkan tanda `*` mentah di copywriting `/`, menaikkan tap target kontrol sekunder menjadi `>= 44 px`, serta menghapus 2 sprite legacy tak terpakai (`bg_city_far.png` & `npc_moci.png`).
+
+---
+
+### 12.4 Pembagian Fase Eksekusi Bertahap (Fase E-1 s.d. E-4.5)
+
+Pengerjaan ekspansi v6.0 dibagi secara ketat menjadi 4 fase bertahap dengan review dan verifikasi di setiap fase:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│ FASE E-1: VARIASI PLATFORMING & MUSUH BABAK 1 [SELESAI & TERVERIFIKASI]│
+│ • Moving Platform (sinusoidal lerp carry player)                       │
+│ • Crumbling Roof (genteng rapuh rontok + respawn timer)                │
+│ • Updraft / Spring Vent Pad (dorongan lompat super vy = -450)          │
+│ • Upgrade Skeleton Archer & Mekanik Deflect Proyektil Pedang           │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ (Review & Verification)
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ FASE E-2: UNDAKAN TANGGA & MINI-BOSS VANGUARD KNIGHT [SELESAI & TERVERIFIKASI]
+│ • Perluasan level sementara x = 2040, Babak 1.5 (1050–1250) & Tangga   │
+│ • Integrasi Spritesheet Terrible Knight (Idle, Run, Slash, Hurt, Dagger)│
+│ • State Machine Mini-Boss (HP 4, Slash, Dash Thrust, Dagger Deflect)   │
+│ • Bar HP 9-Slice Mini-Boss HTML HD, Sinkron Sakura, & Buka Gerbang     │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ (Review & Verification)
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ FASE E-3: KORIDOR BERDUA & LEVEL FINAL 2800 PX [SELESAI & TERVERIFIKASI]
+│ • Zona Co-op 770 px (x: 1550–2320) & Pindah Arena Boss Final (2320–2800)│
+│ • Dual Pressure Plates (Saklar Kembar Player + Partner)                │
+│ • Partner High-Boost Jump (Bantuan Lempar Lompat Tebing Tinggi)        │
+│ • Synchronized Monster Gauntlet & JRPG Banter Balloons HTML HD         │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ (Review & Verification)
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ FASE E-4: DRAGON BOSS 3 FASE & DUO FINISHER [SELESAI & TERVERIFIKASI]  │
+│ • Arena Boss 2320–2800 (Trigger x >= 2335, Lock 2560, Reset Bersih CP) │
+│ • Implementasi 3 Fase Nyata Boss (HP 15: Perched, Aerial Shockwave,    │
+│   Enraged Starlight Inferno, Hellfire Rain, Deflect Mega-Orb)          │
+│ • Integrasi VFX Ground Explosion, Electro Shock Aura & Falling Debris  │
+│ • Sinkronisasi Transisi Stunned HP 1 ke Eksekusi Duo Starlight Slash   │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ (Polishing & Balance)
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ FASE E-4.5: HITBOX ADIL, PEDANG PETIR & PARTNER 3 GAYA [SELESAI & TERVERIFIKASI]
+│ • Hitbox Adil Boss & Hazard (Shockwave/Tail/Debris/Meteor + 1.3s i-frm)│
+│ • Buff Fase 2 Pedang Petir Starlight (vfx_lightning_wave Tembus&Pantul)│
+│ • 3 Gaya Serangan Variatif Partner (Dash Slash, Twin-Bolts, Starfall)  │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### 12.5 Kepatuhan Ketat Aturan Arsitektur (Mematuhi Bagian 7)
+
+Setiap implementasi pada Roadmap v6.0 **WAJIB MEMENUHI SELURUH BATASAN TEKNIS BERIKUT**:
+
+1. **Isolasi Logika Game dari React:**
+   - Folder `lib/game/` (termasuk `createGame.ts`, `sfx.ts`, `sprites.ts`) dilarang mengimpor atau menggunakan hook React apa pun (`useState`, `useEffect`, `useRef`).
+   - Komunikasi seluruh status baru (HP Mini-Boss, dialog Banter Co-op, status saklar kembar, transisi fase 1/2/3 Dragon Boss) dilakukan via interface callback terdaftar pada `GameCanvas.tsx`.
+2. **KAPLAY Component Constraints:**
+   - Setiap pemanggilan entitas partikel dengan `lifespan` (puing genteng runtuh, debu loncatan spring pad, partikel petir electro-shock, hujan api) **WAJIB** menyertakan komponen `opacity(1)`.
+   - Seluruh objek fisik yang menapak tanah (Mini-Boss, Saklar, Platform, Gerbang, Boss) **WAJIB** menggunakan `anchor("bot")`.
+   - Seluruh timer internal gameplay (durasi crumble genteng, jeda serangan Mini-Boss, interval banter dialog, transisi fase boss) **WAJIB** dihitung secara manual menggunakan delta waktu frame `dt = k.dt()`, **DILARANG** menggunakan `k.wait()`.
+   - Menggunakan metode kamera standar modern `k.setCamPos(...)` dan `k.getCamPos(...)`.
+3. **Prinsip Nol Teks Kanvas (*Zero-Canvas-Text*):**
+   - 100% teks baru (balon dialog banter Co-op, label Mini-Boss HP bar, teks prompt saklar kembar *"INJAK BERSAMA"*, taunt fase 3 Boss) **WAJIB** dirender di lapisan HTML + SVG Piksel murni beresolusi layar asli (Retina HD).
+   - Sinkronisasi elemen HTML mengambang di atas entitas game wajib menggunakan manipulasi DOM ref langsung (`translate3d`) tanpa memicu re-render siklus hidup React 60 FPS.
+4. **Batas Maksimal Partikel (*Particle Cap* 45):**
+   - Kuota partikel aktif dibatasi maksimal `45` partikel di kanvas agar frame rate tetap stabil di 60 FPS pada ponsel pintar *entry-level*.
+5. **Integritas Skema API & Google Sheets:**
+   - Dilarang memodifikasi nama atau urutan Kolom A–I pada spreadsheet Google Sheets. Kado versi terdahulu (v1–v5) wajib tetap dapat dimainkan 100% tanpa migrasi database.
+6. **Nol Dependensi Baru & Verifikasi 3-Langkah:**
+   - Dilarang menambahkan package npm baru. Seluruh efek visual dibangun dengan aset SVG/CSS murni dan Canvas API native.
+   - Setiap fase wajib lolos uji verifikasi:
+     ```bash
+     npx tsc --noEmit && npm run lint && npm run build
+     ```
+
